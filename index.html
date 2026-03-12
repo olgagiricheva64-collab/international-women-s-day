@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>⚡ mobile · права · достижения ⚡</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: linear-gradient(145deg, #f0e8ff 0%, #d9c9f5 100%);
+            min-height: 100vh;
+            padding: 12px 10px;
+            display: flex;
+            justify-content: center;
+        }
+        .wrapper {
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1f103b;
+            text-align: center;
+            text-shadow: 2px 2px 0 #bba8e0;
+            letter-spacing: -0.5px;
+            margin: 5px 0 5px;
+            line-height: 1.2;
+        }
+        .sub {
+            text-align: center;
+            background: #ffffffd9;
+            width: fit-content;
+            margin: 5px auto 20px auto;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            color: #35275c;
+            box-shadow: 0 4px 12px #b6a1d6;
+            font-size: 1rem;
+        }
+        /* вертикальная сетка для мобильных */
+        .mobile-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border-radius: 36px;
+            padding: 18px 16px 22px;
+            box-shadow: 0 20px 30px -10px #624b8e, 0 0 0 1.5px #fffffffa inset;
+            border: 1px solid white;
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 3px dashed #aa92cf;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+        .card-header h2 {
+            font-size: 1.6rem;
+            font-weight: 650;
+            color: #210f40;
+        }
+        .emoji-badge {
+            font-size: 2rem;
+        }
+        .section-desc {
+            background: #cfbaf5;
+            padding: 5px 18px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 14px;
+            font-weight: 600;
+            color: #1b0a33;
+            font-size: 0.95rem;
+        }
+
+        /* ---------- UNJUMBLE (drag & drop) ---------- */
+        .jumble-item {
+            background: #ede2ff;
+            border-radius: 30px;
+            padding: 14px 12px;
+            margin-bottom: 18px;
+            border: 2px solid #b298e0;
+        }
+        .sentence-label {
+            font-weight: 700;
+            color: #2d1852;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        .word-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 8px;
+            background: #cfbaf0;
+            padding: 12px 12px;
+            border-radius: 50px;
+            margin: 8px 0 12px;
+            border: 2px dashed #775eb0;
+            min-height: 65px;
+        }
+        .drag-word {
+            background: white;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 3px 0 #6c4fa0;
+            color: #1f0d3d;
+            cursor: grab;
+            border: 2px solid #b29cdb;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .drag-word:active {
+            cursor: grabbing;
+            opacity: 0.8;
+        }
+        .drop-zone {
+            background: #fefbff;
+            border: 3px solid #957ac2;
+            border-radius: 50px;
+            padding: 12px 12px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 8px;
+            min-height: 70px;
+            box-shadow: inset 0 2px 10px #bba6e4;
+        }
+        .dropped-word {
+            background: #cabaf0;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1a0c32;
+            border: 2px solid #6a4f9e;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.95rem;
+        }
+        .dropped-word .remove-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #4c2b7a;
+            font-weight: bold;
+            margin-left: 4px;
+            padding: 0 4px;
+        }
+
+        /* ---------- GROUP SORT ---------- */
+        .sort-pool {
+            background: #d4bef0;
+            border-radius: 50px;
+            padding: 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            border: 3px dashed #6f539b;
+        }
+        .sort-card {
+            background: white;
+            border-radius: 40px;
+            padding: 10px 18px;
+            border: 2px solid #6a4e9e;
+            font-weight: 600;
+            cursor: grab;
+            box-shadow: 0 3px 0 #4a3473;
+            font-size: 0.9rem;
+            touch-action: none;
+            user-select: none;
+        }
+        .sort-area {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .sort-column {
+            background: #e0cdfc;
+            border-radius: 28px;
+            padding: 12px 4px 14px;
+            text-align: center;
+            box-shadow: inset 0 2px 10px #a187ca;
+        }
+        .sort-column h3 {
+            background: #4a3177;
+            color: white;
+            padding: 8px 0;
+            border-radius: 40px;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+        }
+        .sort-dropzone {
+            background: #f3eaff;
+            border-radius: 24px;
+            padding: 8px 3px;
+            min-height: 160px;
+            border: 2px dashed #836daf;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        /* ---------- MISSING WORD ---------- */
+        .missing-item {
+            background: #eee2ff;
+            border-radius: 50px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            border: 2px solid #a78bda;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .missing-item span {
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .missing-select {
+            padding: 10px 16px;
+            border-radius: 50px;
+            border: 2px solid #7f61b5;
+            background: white;
+            font-size: 1rem;
+            width: 100%;
+            max-width: 220px;
+            color: #1e0e37;
+        }
+
+        /* ---------- MATCH UP ---------- */
+        .match-panel {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+            margin-top: 8px;
+            flex-direction: row;
+        }
+        .match-terms, .match-defs {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .term-btn, .def-btn {
+            background: #dcccff;
+            border: 3px solid #492e77;
+            border-radius: 40px;
+            padding: 12px 6px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #3f2b64;
+            transition: 0.07s;
+            color: #1b0938;
+            font-size: 0.85rem;
+            line-height: 1.3;
+            word-break: break-word;
+        }
+        .term-btn.selected, .def-btn.selected {
+            background: #fdd97c;
+            border-color: #b15700;
+            box-shadow: 0 0 0 3px #fec195;
+        }
+        .term-btn.matched, .def-btn.matched {
+            background: #a3d7a3;
+            border-color: #176317;
+            opacity: 0.9;
+            pointer-events: none;
+            text-decoration: line-through 2px #0b480b;
+        }
+
+        /* ---------- КНОПКИ ПРОВЕРКИ ---------- */
+        .check-btn {
+            background: #5b3d8a;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 14px 24px;
+            border-radius: 60px;
+            box-shadow: 0 5px 0 #2c194b;
+            cursor: pointer;
+            margin-top: 18px;
+            width: 100%;
+            transition: 0.06s;
+            letter-spacing: 0.5px;
+            touch-action: manipulation;
+        }
+        .check-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 #2c194b;
+        }
+        .green-bg {
+            background-color: #b2e0b2 !important;
+            border-color: #1e821e !important;
+        }
+        .red-bg {
+            background-color: #fbc1c1 !important;
+            border-color: #b62b2b !important;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        #matchMessage {
+            text-align: center;
+            margin: 12px 0 5px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+<div class="wrapper">
+    <h1>✧ rights · future ✧</h1>
+    <div class="sub">equality · respect · opportunity · achievement · inspire · leader · support</div>
+
+    <!-- вертикальные блоки для мобильных -->
+    <div class="mobile-stack">
+        <!-- UNJUMBLE -->
+        <div class="card">
+            <div class="card-header"><span class="emoji-badge">🔀</span><h2>Unjumble</h2></div>
+            <div class="section-desc">перетащи слова в порядок</div>
+            <div id="unjumbleRoot"></div>
+            <div class="btn-container">
+                <button class="check-btn" id="checkUnjumbleBtn">✅ ПРОВЕРИТЬ</button>
+            </div>
+        </div>
+
+        <!-- GROUP SORT -->
+        <div class="card">
+            <div class="card-header"><span class="emoji-badge">🗂️</span><h2>Group Sort</h2></div>
+            <div class="section-desc">перетащи в колонки</div>
+            <div id="sortPool" class="sort-pool"></div>
+            <div id="groupSortRoot" class="sort-area"></div>
+            <div class="btn-container">
+                <button class="check-btn" id="checkGroupBtn">✅ ПРОВЕРИТЬ</button>
+            </div>
+        </div>
+
+        <!-- MISSING WORD -->
+        <div class="card">
+            <div class="card-header"><span class="emoji-badge">🔤</span><h2>Missing Word</h2></div>
+            <div class="section-desc">выбери слово</div>
+            <div id="missingRoot"></div>
+            <div class="btn-container">
+                <button class="check-btn" id="checkMissingBtn">✅ ПРОВЕРИТЬ</button>
+            </div>
+        </div>
+
+        <!-- MATCH UP -->
+        <div class="card">
+            <div class="card-header"><span class="emoji-badge">🔗</span><h2>Match Up</h2></div>
+            <div class="section-desc">кликни термин → определение</div>
+            <div id="matchRoot" class="match-panel"></div>
+            <div id="matchMessage">⚡ соединяй пары</div>
+            <div class="btn-container">
+                <button class="check-btn" id="checkMatchBtn">✅ ПРОВЕРИТЬ</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ========== UNJUMBLE ==========
+        const jumbleData = [
+            { label: '(+) Present Continuous', correct: "We are celebrating women's achievements right now.", words: ["We", "are", "celebrating", "women's", "achievements", "right", "now"] },
+            { label: '(+) Be going to', correct: "She is going to become a great leader next year.", words: ["She", "is", "going", "to", "become", "a", "great", "leader", "next", "year"] },
+            { label: '(-) Past Simple', correct: "People didn't have equal rights a hundred years ago.", words: ["People", "didn't", "have", "equal", "rights", "a", "hundred", "years", "ago"] },
+            { label: '(-) Present Simple', correct: "He doesn't respect my opportunity to work here.", words: ["He", "doesn't", "respect", "my", "opportunity", "to", "work", "here"] },
+            { label: '(?) Past Simple', correct: "Did that story inspire you to study more?", words: ["Did", "that", "story", "inspire", "you", "to", "study", "more"] },
+            { label: '(?) Present Continuous + inf', correct: "Are they planning to support our project?", words: ["Are", "they", "planning", "to", "support", "our", "project"] }
+        ];
+
+        function renderUnjumble() {
+            const root = document.getElementById('unjumbleRoot');
+            root.innerHTML = '';
+            jumbleData.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'jumble-item';
+                div.innerHTML = `
+                    <div class="sentence-label">${item.label}</div>
+                    <div class="word-pool" id="pool-${idx}"></div>
+                    <div class="drop-zone" id="drop-${idx}"></div>
+                `;
+                root.appendChild(div);
+                const pool = document.getElementById(`pool-${idx}`);
+                const drop = document.getElementById(`drop-${idx}`);
+
+                const shuffled = [...item.words].sort(() => Math.random() - 0.5);
+                shuffled.forEach((w, wIdx) => {
+                    const wordSpan = document.createElement('span');
+                    wordSpan.textContent = w;
+                    wordSpan.className = 'drag-word';
+                    wordSpan.draggable = true;
+                    wordSpan.dataset.word = w;
+                    wordSpan.id = `word-${idx}-${wIdx}-${Date.now()}-${Math.random()}`;
+                    wordSpan.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', e.target.id));
+                    // для мобильных добавим touch события? оставим стандартный drag (на многих мобильных браузерах работает ограниченно, но для примера ок)
+                    pool.appendChild(wordSpan);
+                });
+
+                drop.addEventListener('dragover', (e) => e.preventDefault());
+                drop.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    const wordId = e.dataTransfer.getData('text/plain');
+                    const draggedEl = document.getElementById(wordId);
+                    if (!draggedEl) return;
+                    if (!wordId.includes(`word-${idx}-`)) {
+                        alert('❌ слово из другого предложения!');
+                        return;
+                    }
+                    const chip = document.createElement('span');
+                    chip.className = 'dropped-word';
+                    chip.innerHTML = `${draggedEl.dataset.word} <button class="remove-btn" data-word="${draggedEl.dataset.word}" data-idx="${idx}">✕</button>`;
+                    chip.querySelector('.remove-btn').addEventListener('click', function(ev) {
+                        const btn = ev.target;
+                        const poolEl = document.getElementById(`pool-${idx}`);
+                        const originalWord = btn.dataset.word;
+                        const newOrig = document.createElement('span');
+                        newOrig.className = 'drag-word';
+                        newOrig.textContent = originalWord;
+                        newOrig.draggable = true;
+                        newOrig.dataset.word = originalWord;
+                        newOrig.id = `word-${idx}-${Date.now()}-${Math.random()}`;
+                        newOrig.addEventListener('dragstart', (e) => e.dataTransfer.setData('text/plain', e.target.id));
+                        poolEl.appendChild(newOrig);
+                        btn.closest('.dropped-word').remove();
+                    });
+                    drop.appendChild(chip);
+                    draggedEl.remove();
+                });
+            });
+        }
+
+        function checkUnjumble() {
+            jumbleData.forEach((item, idx) => {
+                const dropZone = document.getElementById(`drop-${idx}`);
+                if (!dropZone) return;
+                const words = [...dropZone.querySelectorAll('.dropped-word')].map(el => {
+                    return el.innerText.replace('✕', '').trim();
+                });
+                const userSentence = words.join(' ').toLowerCase().replace(/[.,!?]/g, '');
+                const correct = item.correct.toLowerCase().replace(/[.,!?]/g, '');
+                
+                if (userSentence === correct) {
+                    dropZone.style.backgroundColor = '#b2e0b2';
+                    dropZone.style.borderColor = '#1e821e';
+                } else {
+                    dropZone.style.backgroundColor = '#fbc1c1';
+                    dropZone.style.borderColor = '#b62b2b';
+                }
+            });
+        }
+
+        // ========== GROUP SORT ==========
+        const sortSentences = [
+            { text: "They fought for equality.", group: 'past' },
+            { text: "She didn't get much respect.", group: 'past' },
+            { text: "Did you see her achievement?", group: 'past' },
+            { text: "We are giving a prize today.", group: 'presCont' },
+            { text: "He is supporting his team now.", group: 'presCont' },
+            { text: "Are you looking for a job?", group: 'presCont' },
+            { text: "I am going to inspire them.", group: 'goingTo' },
+            { text: "She is going to be a leader.", group: 'goingTo' },
+            { text: "Are they going to help us?", group: 'goingTo' }
+        ];
+
+        function renderGroupSort() {
+            const root = document.getElementById('groupSortRoot');
+            root.innerHTML = `
+                <div class="sort-column"><h3>📅 Past Simple</h3><div class="sort-dropzone" id="drop-past"></div></div>
+                <div class="sort-column"><h3>⏳ Present Continuous</h3><div class="sort-dropzone" id="drop-presCont"></div></div>
+                <div class="sort-column"><h3>🔮 Be going to</h3><div class="sort-dropzone" id="drop-goingTo"></div></div>
+            `;
+
+            const pool = document.getElementById('sortPool');
+            pool.innerHTML = '';
+            const shuffledSort = [...sortSentences].sort(() => Math.random() - 0.5);
+            shuffledSort.forEach((s, i) => {
+                const card = document.createElement('div');
+                card.className = 'sort-card';
+                card.textContent = s.text;
+                card.draggable = true;
+                card.dataset.correctGroup = s.group;
+                card.id = `sortCard-${i}-${Date.now()}-${Math.random()}`;
+                card.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', card.id);
+                });
+                pool.appendChild(card);
+            });
+
+            ['past','presCont','goingTo'].forEach(g => {
+                const zone = document.getElementById(`drop-${g}`);
+                zone.addEventListener('dragover', (e) => e.preventDefault());
+                zone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    const cardId = e.dataTransfer.getData('text/plain');
+                    const card = document.getElementById(cardId);
+                    if (card) zone.appendChild(card);
+                });
+            });
+        }
+
+        function checkGroupSort() {
+            const allCards = document.querySelectorAll('.sort-card');
+            allCards.forEach(card => {
+                const parent = card.parentElement;
+                if (!parent) return;
+                const parentId = parent.id;
+                let expectedGroup = '';
+                if (parentId === 'drop-past') expectedGroup = 'past';
+                else if (parentId === 'drop-presCont') expectedGroup = 'presCont';
+                else if (parentId === 'drop-goingTo') expectedGroup = 'goingTo';
+                else {
+                    card.style.backgroundColor = '#fbc1c1';
+                    return;
+                }
+                
+                if (card.dataset.correctGroup === expectedGroup) {
+                    card.style.backgroundColor = '#b2e0b2';
+                } else {
+                    card.style.backgroundColor = '#fbc1c1';
+                }
+            });
+        }
+
+        // ========== MISSING WORD ==========
+        const missingList = [
+            { text: "In my country, men and women have equal ___ .", options: ["rights", "respect", "opportunity"], answer: "rights" },
+            { text: "I want to ___ my sister because she is very talented.", options: ["support", "inspire", "achieve"], answer: "support" },
+            { text: "It was a great ___ to meet a famous leader last week.", options: ["opportunity", "equality", "leader"], answer: "opportunity" },
+            { text: "She is going to tell us about her scientific ___ .", options: ["achievement", "respect", "inspire"], answer: "achievement" },
+            { text: "We need to ___ each other to work in a team.", options: ["respect", "support", "equality"], answer: "respect" },
+            { text: "Does this book ___ you to change your life?", options: ["inspire", "leader", "achievement"], answer: "inspire" },
+            { text: "There isn't much ___ in this old-fashioned company.", options: ["equality", "opportunity", "respect"], answer: "equality" }
+        ];
+
+        function renderMissing() {
+            const root = document.getElementById('missingRoot');
+            root.innerHTML = '';
+            missingList.forEach((item, idx) => {
+                const div = document.createElement('div');
+                div.className = 'missing-item';
+                const select = document.createElement('select');
+                select.className = 'missing-select';
+                select.id = `missSelect-${idx}`;
+                
+                const emptyOpt = document.createElement('option');
+                emptyOpt.value = '';
+                emptyOpt.textContent = '— выбери слово —';
+                emptyOpt.disabled = true;
+                emptyOpt.selected = true;
+                select.appendChild(emptyOpt);
+                
+                const shuffledOpts = [...item.options].sort(() => Math.random() - 0.5);
+                shuffledOpts.forEach(opt => {
+                    const option = document.createElement('option');
+                    option.value = opt;
+                    option.textContent = opt;
+                    select.appendChild(option);
+                });
+                
+                div.innerHTML = `<span>${item.text}</span>`;
+                div.appendChild(select);
+                root.appendChild(div);
+            });
+        }
+
+        function checkMissing() {
+            missingList.forEach((item, idx) => {
+                const select = document.getElementById(`missSelect-${idx}`);
+                if (!select) return;
+                if (select.value === item.answer) {
+                    select.classList.add('green-bg');
+                    select.classList.remove('red-bg');
+                } else {
+                    select.classList.add('red-bg');
+                    select.classList.remove('green-bg');
+                }
+            });
+        }
+
+        // ========== MATCH UP ==========
+        let selectedTerm = null;
+        const matchPairs = [
+            { term: 'Equality', def: 'When everyone has the same rights.' },
+            { term: 'Respect', def: 'When you think someone is important and you are polite.' },
+            { term: 'Opportunity', def: 'A chance to do something good.' },
+            { term: 'Achievement', def: 'Something difficult that you did successfully.' },
+            { term: 'Inspire', def: 'To give someone the idea to do something great.' },
+            { term: 'Leader', def: 'A person who manages a group or a company.' },
+            { term: 'Support', def: 'To help someone because you want them to succeed.' }
+        ];
+
+        function renderMatch() {
+            const root = document.getElementById('matchRoot');
+            root.innerHTML = '';
+            const termsDiv = document.createElement('div');
+            termsDiv.className = 'match-terms';
+            const defsDiv = document.createElement('div');
+            defsDiv.className = 'match-defs';
+
+            const termIndices = [...Array(matchPairs.length).keys()].sort(() => Math.random() - 0.5);
+            const defIndices = [...Array(matchPairs.length).keys()].sort(() => Math.random() - 0.5);
+
+            termIndices.forEach(idx => {
+                const btn = document.createElement('div');
+                btn.className = 'term-btn';
+                btn.textContent = matchPairs[idx].term;
+                btn.dataset.termId = idx;
+                btn.addEventListener('click', onTermClick);
+                termsDiv.appendChild(btn);
+            });
+            defIndices.forEach(idx => {
+                const btn = document.createElement('div');
+                btn.className = 'def-btn';
+                btn.textContent = matchPairs[idx].def;
+                btn.dataset.defId = idx;
+                btn.addEventListener('click', onDefClick);
+                defsDiv.appendChild(btn);
+            });
+
+            root.appendChild(termsDiv);
+            root.appendChild(defsDiv);
+        }
+
+        function onTermClick(e) {
+            if (e.target.classList.contains('matched')) return;
+            document.querySelectorAll('.term-btn').forEach(btn => btn.classList.remove('selected'));
+            e.target.classList.add('selected');
+            selectedTerm = e.target.dataset.termId;
+        }
+
+        function onDefClick(e) {
+            if (e.target.classList.contains('matched')) return;
+            if (selectedTerm === null) {
+                alert('Сначала выбери термин!');
+                return;
+            }
+            const defId = e.target.dataset.defId;
+            if (selectedTerm === defId) {
+                const termBtn = document.querySelector(`.term-btn[data-term-id="${selectedTerm}"]`);
+                const defBtn = e.target;
+                termBtn.classList.add('matched');
+                defBtn.classList.add('matched');
+                termBtn.classList.remove('selected');
+                selectedTerm = null;
+                document.getElementById('matchMessage').innerText = '✅ пара совпала!';
+            } else {
+                alert('❌ неправильное определение');
+                document.querySelectorAll('.term-btn').forEach(btn => btn.classList.remove('selected'));
+                selectedTerm = null;
+            }
+        }
+
+        function checkMatch() {
+            const termBtns = document.querySelectorAll('.term-btn');
+            const defBtns = document.querySelectorAll('.def-btn');
+            
+            termBtns.forEach(btn => {
+                if (btn.classList.contains('matched')) {
+                    btn.style.backgroundColor = '#b2e0b2';
+                } else {
+                    btn.style.backgroundColor = '#fbc1c1';
+                }
+            });
+            
+            defBtns.forEach(btn => {
+                if (btn.classList.contains('matched')) {
+                    btn.style.backgroundColor = '#b2e0b2';
+                } else {
+                    btn.style.backgroundColor = '#fbc1c1';
+                }
+            });
+        }
+
+        // ========== INIT ==========
+        renderUnjumble();
+        renderGroupSort();
+        renderMissing();
+        renderMatch();
+
+        // ========== EVENT LISTENERS ==========
+        document.getElementById('checkUnjumbleBtn').addEventListener('click', checkUnjumble);
+        document.getElementById('checkGroupBtn').addEventListener('click', checkGroupSort);
+        document.getElementById('checkMissingBtn').addEventListener('click', checkMissing);
+        document.getElementById('checkMatchBtn').addEventListener('click', checkMatch);
+    })();
+</script>
+</body>
+</html>
